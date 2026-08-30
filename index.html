@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Girlfriend</title>
+<style>
+  :root {
+    --letter-love: 120px;
+    --letter: linear-gradient(135deg, #ff6fa5, #ff9ec7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', 'Noto Sans Bengali', sans-serif;
+    transition: background 1s ease;
+    background: linear-gradient(180deg, #ffe6f0, #fff0f5);
+    position: relative;
+  }
+
+  #bg-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .float-item {
+    position: absolute;
+    bottom: -60px;
+    opacity: 0.85;
+    animation: floatUp linear infinite;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.9; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: min(92%, 460px);
+    text-align: center;
+  }
+
+  .My_Girlfriend {
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    min-height: var(--letter-love);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    background: var(--letter);
+    color: #fff;
+    border-radius: 24px;
+    box-shadow: 0 12px 34px rgba(255, 111, 165, 0.45);
+    transition: background 0.6s ease, box-shadow 0.6s ease, transform 0.4s ease;
+  }
+
+  .subtext {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: #a34468;
+    min-height: 22px;
+    transition: color 0.4s ease;
+  }
+
+  .btn-row {
+    margin-top: 34px;
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    position: relative;
+    height: 60px;
+  }
+
+  .btn {
+    padding: 14px 36px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, font-size 0.3s ease, padding 0.3s ease;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #ff4f8b, #ff8bb0);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255, 79, 139, 0.45);
+  }
+  #yesBtn:hover { transform: scale(1.08); }
+
+  #noBtn {
+    background: #fff;
+    color: #a34468;
+    border: 2px solid #ffb6cf;
+    position: relative;
+  }
+
+  body.stage-yes {
+    background: linear-gradient(180deg, #ff8bb0, #ff4f8b);
+  }
+  body.stage-yes .My_Girlfriend {
+    background: linear-gradient(135deg, #ff2e63, #ff6fa5);
+    transform: scale(1.05);
+    animation: pulseLove 1.2s ease-in-out infinite;
+  }
+  @keyframes pulseLove {
+    0%, 100% { transform: scale(1.05); }
+    50% { transform: scale(1.12); }
+  }
+
+  body.stage-no {
+    background: linear-gradient(180deg, #cfe4ff, #eef6ff);
+  }
+  body.stage-no .My_Girlfriend {
+    background: linear-gradient(135deg, #5b8def, #8fb8ff);
+    box-shadow: 0 12px 34px rgba(91, 141, 239, 0.4);
+  }
+  body.stage-no .subtext { color: #3a5a8f; }
+  body.stage-no #yesBtn {
+    font-size: 1.3rem;
+    padding: 18px 46px;
+    box-shadow: 0 10px 26px rgba(255, 79, 139, 0.55);
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="bg-layer"></div>
+
+<div class="container">
+  <div class="My_Girlfriend" id="mainText">Do you want to be my girlfriend?</div>
+  <div class="subtext" id="subText"></div>
+
+  <div class="btn-row" id="btnRow">
+    <button class="btn" id="yesBtn">Yes 💗</button>
+    <button class="btn" id="noBtn">No</button>
+  </div>
+</div>
+
+<script>
+  const body = document.body;
+  const mainText = document.getElementById('mainText');
+  const subText = document.getElementById('subText');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const btnRow = document.getElementById('btnRow');
+  const bgLayer = document.getElementById('bg-layer');
+
+  function spawnFloaters(emojiList, count = 14) {
+    bgLayer.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      el.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (14 + Math.random() * 22) + 'px';
+      el.style.animationDuration = (6 + Math.random() * 8) + 's';
+      el.style.animationDelay = (Math.random() * 6) + 's';
+      bgLayer.appendChild(el);
+    }
+  }
+  spawnFloaters(['💗', '💕', '✨', '🌸']);
+
+  const noMessages = [
+    { en: "Are you sure about that? 🥺", bn: "তুই কি সত্যিই শিওর? 🥺" },
+    { en: "Give it one more thought…", bn: "আরেকবার ভেবে দেখ না প্লিজ…" },
+    { en: "The button really doesn't want to be clicked 😅", bn: "এই বাটনটাই তো ধরা দিতে চাইছে না 😅" },
+    { en: "My heart just skipped a beat…", bn: "আমার হার্টবিট মিস হয়ে গেল একটা…" },
+    { en: "Okay okay, just try 'Yes' instead? 😉", bn: "আচ্ছা আচ্ছা, একবার 'Yes' এ চাপ দিয়েই দেখ না 😉" }
+  ];
+  let noIndex = 0;
+
+  function moveNoButton() {
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = window.innerWidth - btnRect.width - 20;
+    const maxY = window.innerHeight - btnRect.height - 20;
+    const newX = Math.max(20, Math.random() * maxX);
+    const newY = Math.max(20, Math.random() * maxY);
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+  }
+
+  function showNoMessage() {
+    const msg = noMessages[noIndex % noMessages.length];
+    subText.textContent = msg.en + '   ·   ' + msg.bn;
+    noIndex++;
+  }
+
+  function enterNoStage() {
+    body.classList.remove('stage-yes');
+    body.classList.add('stage-no');
+    spawnFloaters(['💧', '☁️', '🥺', '💙']);
+    showNoMessage();
+    moveNoButton();
+  }
+
+  noBtn.addEventListener('mouseenter', () => {
+    enterNoStage();
+  });
+
+  noBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    enterNoStage();
+    subText.textContent = "Nice try, but 'No' isn't an option today 😉   ·   চেষ্টা ভালো, কিন্তু আজ 'No' চলবে না 😉";
+    yesBtn.style.fontSize = '1.3rem';
+    yesBtn.style.padding = '18px 46px';
+  });
+
+  noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    enterNoStage();
+  });
+
+  yesBtn.addEventListener('click', () => {
+    body.classList.remove('stage-no');
+    body.classList.add('stage-yes');
+    mainText.textContent = 'LOVE YOU ❤️';
+    subText.textContent = "You just made me the happiest person alive!   ·   তুই আজ আমাকে পৃথিবীর সবচেয়ে খুশি মানুষ বানিয়ে দিলি!";
+    btnRow.classList.add('hidden');
+    spawnFloaters(['❤️', '💖', '🎉', '✨', '💐'], 26);
+  });
+</script>
+
+</body>
+</html>
